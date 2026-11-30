@@ -137,11 +137,17 @@ const ruleProviders = {
     "url": "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/tld-not-cn.txt",
     "path": "./ruleset/loyalsoldier/tld-not-cn.yaml"
   },
-  "telegramcidr": {
+  "telegram": {
     ...ruleProviderCommon,
-    "behavior": "ipcidr",
-    "url": "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/telegramcidr.txt",
-    "path": "./ruleset/loyalsoldier/telegramcidr.yaml"
+    "behavior": "classical",
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Telegram/Telegram.yaml",
+    "path": "./ruleset/blackmatrix7/telegram.yaml"
+  },
+    "youtube": {
+    ...ruleProviderCommon,
+    "behavior": "classical",
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/YouTube/YouTube.yaml",
+    "path": "./ruleset/blackmatrix7/youtube.yaml"
   },
   "cncidr": {
     ...ruleProviderCommon,
@@ -239,15 +245,17 @@ function generateRules() {
   );
   // blackmatrix7 规则集
   finalRules.push(
-    "RULE-SET,openai,ChatGPT", 
+    "RULE-SET,openai,ChatGPT,no-resolve", 
     "RULE-SET,gemini,Gemini", 
-    "RULE-SET,grok,Grok",
+    "RULE-SET,grok,Grok,no-resolve",
     "RULE-SET,anthropic,Anthropic",
+    "RULE-SET,telegram,电报消息,no-resolve",
+    "RULE-SET,youtube,YouTube,no-resolve",
     "RULE-SET,onedrive,微软服务",
     "RULE-SET,microsoft,微软服务",
     "RULE-SET,icloud,苹果服务",
     "RULE-SET,apple,苹果服务",
-    "RULE-SET,google,谷歌服务",
+    "RULE-SET,google,谷歌服务,no-resolve",
     "RULE-SET,applications,全局直连",
     "RULE-SET,private,全局直连",
     "RULE-SET,reject,广告过滤",
@@ -257,7 +265,7 @@ function generateRules() {
     "RULE-SET,direct,全局直连",
     "RULE-SET,lancidr,全局直连,no-resolve",
     "RULE-SET,cncidr,全局直连,no-resolve",
-    "RULE-SET,telegramcidr,电报消息,no-resolve",
+
     // 其他规则
     "GEOIP,LAN,全局直连,no-resolve",
     "GEOIP,CN,全局直连,no-resolve",
@@ -572,8 +580,8 @@ function main(config) {
 // 定义 app 组
   const appGroups = [
     { ...groupBaseOption, "name": "谷歌服务", "type": "select", "proxies": ["节点选择", ...logicGroupNames, ...regionGroupNames], "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/google.svg" },
-    { ...groupBaseOption, "name": "国外媒体", "type": "select", "proxies": ["节点选择", ...logicGroupNames, "全局直连",...regionGroupNames], "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/youtube.svg" },
-    { ...groupBaseOption, "name": "电报消息", "type": "select", "proxies": ["节点选择", ...logicGroupNames, "全局直连",...regionGroupNames], "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/telegram.svg" },
+    { ...groupBaseOption, "name": "YouTube", "type": "select", "proxies": ["机场A优先", "节点选择", ...logicGroupNames, "全局直连",...regionGroupNames], "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/youtube.svg" },
+    { ...groupBaseOption, "name": "电报消息", "type": "select", "proxies": ["机场A优先", "节点选择", ...logicGroupNames, "全局直连",...regionGroupNames], "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/telegram.svg" },
     { ...groupBaseOption, "name": "ChatGPT", "type": "select", "proxies": ["节点选择", ...logicGroupNames, "全局直连",...regionGroupNames], "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/chatgpt.svg" },
     { ...groupBaseOption, "name": "Gemini", "type": "select", "proxies": ["节点选择", ...logicGroupNames, "全局直连",...regionGroupNames], "icon": "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/gemini-color.svg", "url": "https://gemini.google.com/"},
     { ...groupBaseOption, "name": "Grok", "type": "select", "proxies": ["节点选择", ...logicGroupNames, "全局直连",...regionGroupNames], "icon": "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/grok.svg", "url": "https://grok.com/" },
