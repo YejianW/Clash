@@ -16,3 +16,4 @@ bind-address: "*"
 profile:
   #下次重启 Clash 后自动恢复之前的节点选择
   store-selected: true
+proxy-providers: {}
