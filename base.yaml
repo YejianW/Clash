@@ -1,14 +1,18 @@
 # 基础端口
-﻿mode: rule
+mode: rule
 ipv6: true
-log-level: info # 日志级别: info, warning, error, debug, silent
-allow-lan: true # 允许局域网连接
-mixed-port: 7890 # 混合端口 (HTTP & SOCKS5)
-unified-delay: true # 统一延迟 (对所有节点进行测速时使用统一的延迟计算方法)
+# 日志级别: info, warning, error, debug, silent
+log-level: info
+# 允许局域网连接
+allow-lan: true
+# 混合端口 (HTTP & SOCKS5)
+mixed-port: 7890
+# 统一延迟 (对所有节点进行测速时使用统一的延迟计算方法)
+unified-delay: true
 tcp-concurrent: true
 bind-address: "*"
 
-
 # 配置记忆
 profile:
-  store-selected: true  #下次重启 Clash 后自动恢复之前的节点选择
+  #下次重启 Clash 后自动恢复之前的节点选择
+  store-selected: true
