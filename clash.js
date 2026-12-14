@@ -551,7 +551,7 @@ function main(config) {
 
   // 定义代理组
   const sourceGroups = [
-    { ...groupBaseOption, "name": "机场A优先", "type": "url-test", "use": ["ikuuu1","ikuuu2","free-node"], "hidden":true },
+    { ...groupBaseOption, "name": "机场A优先", "type": "url-test", "use": ["ikuuu-A","ikuuu-B","free-node"], "hidden":true },
     { ...groupBaseOption, "name": "低倍率优先", "type": "url-test", "use": ["赔钱机场"],  "hidden":true, "filter":"0\\.[0-9]+倍" },
     { ...groupBaseOption, "name": "普通高速", "type": "url-test", "use": ["赔钱机场"],  "hidden":true, "exclude-filter": "0\\.[0-9]+倍" }
   ];
