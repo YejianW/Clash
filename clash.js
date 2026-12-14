@@ -196,8 +196,8 @@ const ruleProviders = {
 // 3. 代理 Provider
 // ====================
 const proxyProviderKeys = [
-  "ikuuu1",
-  "ikuuu2",
+  "ikuuu-A",
+  "ikuuu-B",
   "赔钱机场",
   "free-node",
 ];
